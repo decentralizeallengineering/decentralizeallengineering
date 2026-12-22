@@ -22,11 +22,13 @@ Python tools install with `pip install git+https://github.com/decentralizealleng
 |---|---|
 | [donegate](https://github.com/decentralizeallengineering/donegate) | Stop hook: no "done" unless a test ran after the last edit. |
 | [taskmine](https://github.com/decentralizeallengineering/taskmine) | Mine benchmark tasks from git history: tests red at the parent, green at the fix. |
+| [testsel](https://github.com/decentralizeallengineering/testsel) | Run only the tests a change can break; any doubt runs everything. 137 seeded faults, 0 missed. |
 | [toolcensus](https://github.com/decentralizeallengineering/toolcensus) | Count an agent's real tool calls; check them against another tool set (MCP, OpenAI, Anthropic). |
 | [freshlook](https://github.com/decentralizeallengineering/freshlook) | Independent audit of a repo by a clean agent that sees only code and intent. |
 | [anti-lobotomy](https://github.com/decentralizeallengineering/anti-lobotomy) | Audit a Claude Code setup for silent context loss. |
 | [intentpin](https://github.com/decentralizeallengineering/intentpin) | Pin your own words into every session start and compaction. |
 | [breakthroughs](https://github.com/decentralizeallengineering/breakthroughs) | Several cheap agents brainstorm; one stronger agent scores the ideas. |
+| [flagboard](https://github.com/decentralizeallengineering/flagboard) | One table where any agent says "this is wasteful"; every flag gets an answer. |
 | [oldest-asks](https://github.com/decentralizeallengineering/oldest-asks) | Find what you asked your agents for that was never delivered, oldest first. |
 
 ## Agent cost
@@ -44,12 +46,12 @@ Python tools install with `pip install git+https://github.com/decentralizealleng
 
 | repo | what it does |
 |---|---|
-| [fleetwarden](https://github.com/decentralizeallengineering/fleetwarden) | Guardrail hooks and a launcher: protected dirs, rm and wait guards, agent routing. |
+| [fleetwarden](https://github.com/decentralizeallengineering/fleetwarden) | Guardrail hooks and a launcher: protected dirs, rm and wait guards, agent routing, context limits per subagent. |
 | [supra-orchestrator](https://github.com/decentralizeallengineering/supra-orchestrator) | One orchestrator for many sessions: order ledger, cadence, escalation. |
 | [landbot](https://github.com/decentralizeallengineering/landbot) | Local merge queue for agent branches: batch, gate, bisect, land. |
 | [billet](https://github.com/decentralizeallengineering/billet) | Hand a long session over to a fresh successor with a checked brief. |
 | [tickwise](https://github.com/decentralizeallengineering/tickwise) | Adaptive tick intervals: slow when nothing changes, fast on change. |
-| [diplomat](https://github.com/decentralizeallengineering/diplomat) | One idle watcher session per machine: alarms, load, tmux keepalive. |
+| [diplomat](https://github.com/decentralizeallengineering/diplomat) | One idle watcher session per machine: alarms, load, tmux keepalive, sessions back after a restart. |
 | [opsledger](https://github.com/decentralizeallengineering/opsledger) | Split a big order into deduped asks with evidence-backed status. |
 
 ## Office files
