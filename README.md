@@ -4,86 +4,46 @@ Small, tested tools for working with coding agents (Claude Code mostly), office 
 
 ## Start here
 
-| repo | what it does | try it |
-|---|---|---|
-| [codeindex](https://github.com/decentralizeallengineering/codeindex) | Local code index for agents: where a symbol is defined, who calls it, which tests cover it. Skill plus MCP server. | `claude plugin install codeindex@decentralizeallengineering` |
-| [zoomout](https://github.com/decentralizeallengineering/zoomout) | When an agent is stuck, restate the goal and choose: continue, pivot or simplify. | `claude plugin install zoomout@decentralizeallengineering` |
-| [pacekeeper](https://github.com/decentralizeallengineering/pacekeeper) | Claude Code usage pacing from the real 5h and 7d meters: targets, spend by project, a wind-down hook. | `pip install git+https://github.com/decentralizeallengineering/pacekeeper` |
+| repo | what it does |
+|---|---|
+| [codeindex](https://github.com/decentralizeallengineering/codeindex) | Local code index for agents: where a symbol is defined, who calls it, which tests cover it. Skill plus MCP server. |
+| [testsel](https://github.com/decentralizeallengineering/testsel) | Run only the tests a change can break; any doubt runs everything. 137 seeded faults, 0 missed. |
+| [donegate](https://github.com/decentralizeallengineering/donegate) | Stop hook: no "done" unless a test ran after the last edit. |
+| [zoomout](https://github.com/decentralizeallengineering/zoomout) | When an agent is stuck, restate the goal and choose: continue, pivot or simplify. |
+| [pacekeeper](https://github.com/decentralizeallengineering/pacekeeper) | Claude Code usage pacing from the real 5h and 7d meters, plus tools for fewer turns and slower idle ticks. |
 
-The two plugin lines need this marketplace once:
+As Claude Code plugins:
 
     claude plugin marketplace add decentralizeallengineering/decentralizeallengineering
+    claude plugin install codeindex@decentralizeallengineering
+    claude plugin install zoomout@decentralizeallengineering
 
-Python tools install with `pip install git+https://github.com/decentralizeallengineering/<repo>`; single-file tools say so in their README.
+Everything else: the README of each repository has the install line. A tool in a folder installs with `pip install "git+https://github.com/decentralizeallengineering/<repo>#subdirectory=<folder>"`.
 
-## Agent quality and evals
-
-| repo | what it does |
-|---|---|
-| [donegate](https://github.com/decentralizeallengineering/donegate) | Stop hook: no "done" unless a test ran after the last edit. |
-| [taskmine](https://github.com/decentralizeallengineering/taskmine) | Mine benchmark tasks from git history: tests red at the parent, green at the fix. |
-| [testsel](https://github.com/decentralizeallengineering/testsel) | Run only the tests a change can break; any doubt runs everything. 137 seeded faults, 0 missed. |
-| [toolcensus](https://github.com/decentralizeallengineering/toolcensus) | Count an agent's real tool calls; check them against another tool set (MCP, OpenAI, Anthropic). |
-| [freshlook](https://github.com/decentralizeallengineering/freshlook) | Independent audit of a repo by a clean agent that sees only code and intent. |
-| [anti-lobotomy](https://github.com/decentralizeallengineering/anti-lobotomy) | Audit a Claude Code setup for silent context loss. |
-| [intentpin](https://github.com/decentralizeallengineering/intentpin) | Pin your own words into every session start and compaction. |
-| [breakthroughs](https://github.com/decentralizeallengineering/breakthroughs) | Several cheap agents brainstorm; one stronger agent scores the ideas. |
-| [flagboard](https://github.com/decentralizeallengineering/flagboard) | One table where any agent says "this is wasteful"; every flag gets an answer. |
-| [oldest-asks](https://github.com/decentralizeallengineering/oldest-asks) | Find what you asked your agents for that was never delivered, oldest first. |
-
-## Agent cost
+## Many agents
 
 | repo | what it does |
 |---|---|
-| [turnthrift](https://github.com/decentralizeallengineering/turnthrift) | Fewer turns: run many reads in one call; hooks nudge batching and short replies. |
-| [leanagents](https://github.com/decentralizeallengineering/leanagents) | Route subagents to small-prompt types and cheaper models. |
-| [autocontext](https://github.com/decentralizeallengineering/autocontext) | Pick context window and autocompact threshold from measured cost. |
-| [hushwire](https://github.com/decentralizeallengineering/hushwire) | Cut cross-session agent messages: status-only gate, digests, stats. |
-| [escalator](https://github.com/decentralizeallengineering/escalator) | Cheap-first patches: a local model drafts, a stronger model fixes on red. |
-| [qsum](https://github.com/decentralizeallengineering/qsum) | Extractive digests of long files through a local OpenAI-compatible endpoint. |
-
-## Many sessions at once
-
-| repo | what it does |
-|---|---|
-| [fleetwarden](https://github.com/decentralizeallengineering/fleetwarden) | Guardrail hooks and a launcher: protected dirs, rm and wait guards, agent routing, context limits per subagent. |
-| [supra-orchestrator](https://github.com/decentralizeallengineering/supra-orchestrator) | One orchestrator for many sessions: order ledger, cadence, escalation. |
+| [fleetwarden](https://github.com/decentralizeallengineering/fleetwarden) | Hooks and a launcher: guards for rm, kill and endless waits, context limits per subagent, your own words pinned, cheaper subagents. |
+| [supra-orchestrator](https://github.com/decentralizeallengineering/supra-orchestrator) | One orchestrator for many sessions: order ledger, handover, overdue asks, waste board, sessions back after a restart. |
 | [landbot](https://github.com/decentralizeallengineering/landbot) | Local merge queue for agent branches: batch, gate, bisect, land. |
-| [billet](https://github.com/decentralizeallengineering/billet) | Hand a long session over to a fresh successor with a checked brief. |
-| [tickwise](https://github.com/decentralizeallengineering/tickwise) | Adaptive tick intervals: slow when nothing changes, fast on change. |
-| [diplomat](https://github.com/decentralizeallengineering/diplomat) | One idle watcher session per machine: alarms, load, tmux keepalive, sessions back after a restart. |
-| [opsledger](https://github.com/decentralizeallengineering/opsledger) | Split a big order into deduped asks with evidence-backed status. |
+| [escalator](https://github.com/decentralizeallengineering/escalator) | Cheap-first patches: a local model drafts, a stronger model fixes on red. |
 
-## Office files
+## Quality
 
 | repo | what it does |
 |---|---|
-| [xlsxops](https://github.com/decentralizeallengineering/xlsxops) | Excel operations for LLM tool calls, with JSON schemas and safe saves. |
-| [docxops](https://github.com/decentralizeallengineering/docxops) | Word operations for LLM tool calls, including a real table of contents. |
-| [pdfops](https://github.com/decentralizeallengineering/pdfops) | PDF text, tables, merge, split and form fill for LLM tool calls. |
-| [officecheck](https://github.com/decentralizeallengineering/officecheck) | Grade .docx, .xlsx, .pptx and .pdf outputs against a JSON spec, no model judge. |
-| [fakepii-docs](https://github.com/decentralizeallengineering/fakepii-docs) | Fake-PII office documents with ground truth, to test maskers. |
+| [agent-evals](https://github.com/decentralizeallengineering/agent-evals) | Grade office files, web text and tool calls, make fake personal data and mine benchmark tasks. No model judge. |
+| [freshlook](https://github.com/decentralizeallengineering/freshlook) | Independent audit of a repository by a clean agent that sees only code and intent; and a brainstorm with a scorer. |
+| [anti-lobotomy](https://github.com/decentralizeallengineering/anti-lobotomy) | Audit a Claude Code setup for silent context loss, and pick the context window from measured cost. |
 
-## Homelab LLM rig
+## Office files and machines
 
 | repo | what it does |
 |---|---|
-| [llm-rig](https://github.com/decentralizeallengineering/llm-rig) | Local LLM servers in libvirt VMs with GPU passthrough. |
-| [gpu-handoff](https://github.com/decentralizeallengineering/gpu-handoff) | Move a GPU between a VM and the host without a reboot. |
-| [vmlease](https://github.com/decentralizeallengineering/vmlease) | Lease-based VM orchestration; a reaper reclaims. |
-| [modelstage](https://github.com/decentralizeallengineering/modelstage) | Staged GGUF model rollout with health gate and rollback. |
-| [gsched](https://github.com/decentralizeallengineering/gsched) | GPU airtime scheduler with leases. |
-| [jobq](https://github.com/decentralizeallengineering/jobq) | Heavy jobs in cgroup slices, one queue across machines. |
-| [rigwatch](https://github.com/decentralizeallengineering/rigwatch) | GPU and VM safety: temperature, RAM and job guards. |
-| [nascare](https://github.com/decentralizeallengineering/nascare) | NAS care: heat, spin-down, SMART, ZFS error growth. |
-| [corsair-fans](https://github.com/decentralizeallengineering/corsair-fans) | Temperature-driven fans for a Corsair Commander Core on Linux. |
+| [officeops](https://github.com/decentralizeallengineering/officeops) | Excel, Word and PDF operations for tool calls, with JSON schemas and safe saves. |
+| [llm-rig](https://github.com/decentralizeallengineering/llm-rig) | Local model servers in virtual machines, with GPU hand-off, leases, queues, model rollout and heat guards. |
 
-## Small utilities
-
-| repo | what it does |
-|---|---|
-| [trash30](https://github.com/decentralizeallengineering/trash30) | A trash folder that empties itself after 30 days. |
-| [addonly](https://github.com/decentralizeallengineering/addonly) | Put a file into a folder you only ever add to; never overwrites. |
-| [uistrings](https://github.com/decentralizeallengineering/uistrings) | Pull UI strings from HTML and JS; flag filler, emoji, long labels. |
+Small tools that used to have their own repository now live in these, with their history. The old addresses are archived and point here.
 
 Issues and pull requests are welcome on each repo. License: Apache-2.0.
