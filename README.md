@@ -1,49 +1,69 @@
-# decentralizeallengineering
+![decentralize all engineering. Coding agents say it works. These tools check.](docs/hero.png)
 
-Small, tested tools for working with coding agents (Claude Code mostly), office files and a homelab LLM rig. Built while developing, used every day. Most are one standard-library Python package; all are Apache-2.0, have CI and a tagged release.
+Fourteen open tools for people who let coding agents do real work: they check it, guard it, and make it cheaper. Each picture is a real run of the tool. Click one to use it.
 
-## Start here
+## Is the work really done?
 
-| repo | what it does |
-|---|---|
-| [codeindex](https://github.com/decentralizeallengineering/codeindex) | Local code index for agents: where a symbol is defined, who calls it, which tests cover it. Skill plus MCP server. |
-| [testsel](https://github.com/decentralizeallengineering/testsel) | Run only the tests a change can break; any doubt runs everything. 137 seeded faults, 0 missed. |
-| [donegate](https://github.com/decentralizeallengineering/donegate) | Stop hook: no "done" unless a test ran after the last edit. |
-| [zoomout](https://github.com/decentralizeallengineering/zoomout) | When an agent is stuck, restate the goal and choose: continue, pivot or simplify. |
-| [pacekeeper](https://github.com/decentralizeallengineering/pacekeeper) | Claude Code usage pacing from the real 5h and 7d meters, plus tools for fewer turns and slower idle ticks. |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/donegate"><img src="https://github.com/decentralizeallengineering/donegate/raw/main/docs/result.png" alt="An agent that edits a file and says all tests pass without running one is sent back; after a test run it may stop"></a><br><b><a href="https://github.com/decentralizeallengineering/donegate">donegate</a></b><br>No &quot;done&quot; without a test.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/testsel"><img src="https://github.com/decentralizeallengineering/testsel/raw/main/docs/result.png" alt="137 faults planted in real repositories: 118 broke a test and all were caught, 0 failing tests missed"></a><br><b><a href="https://github.com/decentralizeallengineering/testsel">testsel</a></b><br>Run only the tests a change can break.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/agent-evals"><img src="https://github.com/decentralizeallengineering/agent-evals/raw/main/docs/result.png" alt="A Word report graded by eight checks: seven pass, the missing page number is found"></a><br><b><a href="https://github.com/decentralizeallengineering/agent-evals">agent-evals</a></b><br>Tests for what agents produce.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/landbot"><img src="https://github.com/decentralizeallengineering/landbot/raw/main/docs/result.png" alt="Sixteen branches, one of them broken: nine test runs find it, fifteen land"></a><br><b><a href="https://github.com/decentralizeallengineering/landbot">landbot</a></b><br>A local merge queue for code written by agents.</td>
+</tr>
+</table>
 
-As Claude Code plugins:
+## Agents that run on their own
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/fleetwarden"><img src="https://github.com/decentralizeallengineering/fleetwarden/raw/main/docs/result.png" alt="Ten shell commands and the verdict of the hooks: six dangerous ones stopped, four safe ones pass"></a><br><b><a href="https://github.com/decentralizeallengineering/fleetwarden">fleetwarden</a></b><br>Guards for coding agents that run on their own.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/supra-orchestrator"><img src="https://github.com/decentralizeallengineering/supra-orchestrator/raw/main/docs/result.png" alt="A ledger of five asks with state and evidence for each: 60 percent in hand"></a><br><b><a href="https://github.com/decentralizeallengineering/supra-orchestrator">supra-orchestrator</a></b><br>Run many Claude Code sessions from one seat.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/zoomout"><img src="https://github.com/decentralizeallengineering/zoomout/raw/main/docs/result.png" alt="After the same test fails three times the hook suggests stepping back; the agent must choose continue, pivot or simplify"></a><br><b><a href="https://github.com/decentralizeallengineering/zoomout">zoomout</a></b><br>Makes a stuck coding agent step back.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/anti-lobotomy"><img src="https://github.com/decentralizeallengineering/anti-lobotomy/raw/main/docs/result.png" alt="An audit finds that the agent sees only half of what the program would allow"></a><br><b><a href="https://github.com/decentralizeallengineering/anti-lobotomy">anti-lobotomy</a></b><br>Find what silently limits your agent.</td>
+</tr>
+</table>
+
+## Less to read, less to pay
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/codeindex"><img src="https://github.com/decentralizeallengineering/codeindex/raw/main/docs/result.png" alt="Ten questions about a codebase: 865,206 characters read by searching and opening files, 19,435 with codeindex"></a><br><b><a href="https://github.com/decentralizeallengineering/codeindex">codeindex</a></b><br>Where is it defined, who calls it, which tests cover it.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/pacekeeper"><img src="https://github.com/decentralizeallengineering/pacekeeper/raw/main/docs/result.png" alt="A usage meter at 62 percent after three hours: at this burn the window is gone ten minutes before the reset"></a><br><b><a href="https://github.com/decentralizeallengineering/pacekeeper">pacekeeper</a></b><br>Know before you hit the limit.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/escalator"><img src="https://github.com/decentralizeallengineering/escalator/raw/main/docs/result.png" alt="A cheap model fails the tests twice, a strong model is called once and passes"></a><br><b><a href="https://github.com/decentralizeallengineering/escalator">escalator</a></b><br>Pay for the strong model only when the cheap one failed.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/freshlook"><img src="https://github.com/decentralizeallengineering/freshlook/raw/main/docs/result.png" alt="Largest functions of an 8,733 line repository, 40 places that may do one job twice"></a><br><b><a href="https://github.com/decentralizeallengineering/freshlook">freshlook</a></b><br>A fresh pair of eyes on your repository.</td>
+</tr>
+</table>
+
+## Files and machines
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/officeops"><img src="https://github.com/decentralizeallengineering/officeops/raw/main/docs/result.png" alt="A Word report with a table of contents and a workbook with formulas and a chart, both made by tool calls"></a><br><b><a href="https://github.com/decentralizeallengineering/officeops">officeops</a></b><br>Excel, Word and PDF for the tool calls of language models.</td>
+<td width="50%" valign="top"><a href="https://github.com/decentralizeallengineering/llm-rig"><img src="https://github.com/decentralizeallengineering/llm-rig/raw/main/docs/result.png" alt="A 16 GB graphics card booked by two jobs while two more wait in order of priority"></a><br><b><a href="https://github.com/decentralizeallengineering/llm-rig">llm-rig</a></b><br>Local model servers at home, without the fights.</td>
+</tr>
+</table>
+
+## Install
+
+`codeindex` and `zoomout` are Claude Code plugins:
 
     claude plugin marketplace add decentralizeallengineering/decentralizeallengineering
     claude plugin install codeindex@decentralizeallengineering
     claude plugin install zoomout@decentralizeallengineering
 
-Everything else: the README of each repository has the install line. A tool in a folder installs with `pip install "git+https://github.com/decentralizeallengineering/<repo>#subdirectory=<folder>"`.
+Everything else installs from its own page, most with one `pip install` line. Almost all of it is plain Python with no dependencies.
 
-## Many agents
+## What you can count on
 
-| repo | what it does |
-|---|---|
-| [fleetwarden](https://github.com/decentralizeallengineering/fleetwarden) | Hooks and a launcher: guards for rm, kill and endless waits, context limits per subagent, your own words pinned, cheaper subagents. |
-| [supra-orchestrator](https://github.com/decentralizeallengineering/supra-orchestrator) | One orchestrator for many sessions: order ledger, handover, overdue asks, waste board, sessions back after a restart. |
-| [landbot](https://github.com/decentralizeallengineering/landbot) | Local merge queue for agent branches: batch, gate, bisect, land. |
-| [escalator](https://github.com/decentralizeallengineering/escalator) | Cheap-first patches: a local model drafts, a stronger model fixes on red. |
+- Every repository has automatic tests, and they fail when no test runs.
+- A number on a page comes from a run you can repeat. How it was made is written under the picture.
+- No telemetry. A tool that calls a model calls only the one you set.
 
-## Quality
-
-| repo | what it does |
-|---|---|
-| [agent-evals](https://github.com/decentralizeallengineering/agent-evals) | Grade office files, web text and tool calls, make fake personal data and mine benchmark tasks. No model judge. |
-| [freshlook](https://github.com/decentralizeallengineering/freshlook) | Independent audit of a repository by a clean agent that sees only code and intent; and a brainstorm with a scorer. |
-| [anti-lobotomy](https://github.com/decentralizeallengineering/anti-lobotomy) | Audit a Claude Code setup for silent context loss, and pick the context window from measured cost. |
-
-## Office files and machines
-
-| repo | what it does |
-|---|---|
-| [officeops](https://github.com/decentralizeallengineering/officeops) | Excel, Word and PDF operations for tool calls, with JSON schemas and safe saves. |
-| [llm-rig](https://github.com/decentralizeallengineering/llm-rig) | Local model servers in virtual machines, with GPU hand-off, leases, queues, model rollout and heat guards. |
-
-Small tools that used to have their own repository now live in these, with their history. The old addresses are archived and point here.
-
-Issues and pull requests are welcome on each repo. License: Apache-2.0.
+Found a fault? Open an issue on the repository. Security problems: use "Report a vulnerability" on its Security tab. Licence: Apache-2.0.
