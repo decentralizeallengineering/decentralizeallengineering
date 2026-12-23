@@ -18,6 +18,10 @@ Tools for coding agents, office files and local model servers. Mostly Python, st
 | Find settings that limit an agent | [anti-lobotomy](https://github.com/decentralizeallengineering/anti-lobotomy) | configuration and transcripts |
 | Edit Excel, Word and PDF files from tool calls | [officeops](https://github.com/decentralizeallengineering/officeops) | makes the files; agent-evals checks them |
 | Run local model servers and share the GPUs | [llm-rig](https://github.com/decentralizeallengineering/llm-rig) | machines, not agents |
+| Stop new subagents from reading again what earlier ones found | [decaying-context-marketplace](https://github.com/decentralizeallengineering/decaying-context-marketplace) | codeindex says where code is; this keeps the command that works, the limit, the trap |
+| Check that what you ship starts and works for a stranger | [productwalk](https://github.com/decentralizeallengineering/productwalk) | agent-evals checks files; this checks a running product |
+| Give many checkable tasks, or steps that depend on each other, to many agents | [swarmboard](https://github.com/decentralizeallengineering/swarmboard) | escalator takes one task; landbot merges branches that already exist |
+| Make one GPU kernel of vLLM faster on your own card | [kerneltune](https://github.com/decentralizeallengineering/kerneltune) | llm-rig shares and guards the cards; this times one kernel |
 
 ## Install
 
