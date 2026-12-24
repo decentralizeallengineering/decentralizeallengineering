@@ -35,6 +35,6 @@ The others: see the install section of each page.
 
 ## Notes
 
-- Every repository has automatic tests.
+- Every tool here has automatic tests.
 - No telemetry. Tools that call a model call the one you configure.
 - Faults: open an issue on the repository. Security problems: use "Report a vulnerability" on its Security tab.
